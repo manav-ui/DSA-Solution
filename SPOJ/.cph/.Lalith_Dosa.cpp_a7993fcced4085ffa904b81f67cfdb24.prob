@@ -1,0 +1,1 @@
+{"name":"Local: Lalith_Dosa","url":"c:\\Users\\manav\\DSA-Solution\\SPOJ\\Lalith_Dosa.cpp","tests":[{"id":1797676544969,"input":"6\n1 7 10 2 20 22\n","output":"1"},{"id":1797676558274,"input":"5\n1 2 2 3 4","output":"3"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\manav\\DSA-Solution\\SPOJ\\Lalith_Dosa.cpp","group":"local","local":true}

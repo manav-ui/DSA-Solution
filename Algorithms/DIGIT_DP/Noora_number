@@ -1,0 +1,92 @@
+//https://toph.co/p/noora-number
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+
+const int MASKS = 1 << 10;
+const int MAXLEN = 18;
+
+ll dp[MAXLEN + 1][MASKS];
+
+bool isNoora(int mask) {
+    if (mask == 0) return false;
+
+    int distinct = __builtin_popcount((unsigned)mask);
+    int maxDigit = 31 - __builtin_clz((unsigned)mask);
+
+    return distinct == maxDigit;
+}
+
+void precompute() {
+    for (int mask = 0; mask < MASKS; mask++) {
+        dp[0][mask] = isNoora(mask);
+    }
+
+    for (int len = 1; len <= MAXLEN; len++) {
+        for (int mask = 0; mask < MASKS; mask++) {
+            dp[len][mask] = 0;
+
+            for (int d = 0; d <= 9; d++) {
+                dp[len][mask] += dp[len - 1][mask | (1 << d)];
+            }
+        }
+    }
+}
+
+ll countNoora(ll n) {
+    string s = to_string(n);
+    int len = (int)s.size();
+
+    ll ans = 0;
+
+    // Count all valid numbers with fewer digits.
+    for (int l = 1; l < len; l++) {
+        for (int d = 1; d <= 9; d++) {
+            ans += dp[l - 1][1 << d];
+        }
+    }
+
+    // Count valid numbers with the same length as n
+    // that are lexicographically smaller than n.
+    int mask = 0;
+
+    for (int i = 0; i < len; i++) {
+        int cur = s[i] - '0';
+        int start = (i == 0 ? 1 : 0);
+        int remaining = len - i - 1;
+
+        for (int d = start; d < cur; d++) {
+            int newMask = mask | (1 << d);
+            ans += dp[remaining][newMask];
+        }
+
+        // Follow the actual digit of n.
+        mask |= (1 << cur);
+    }
+
+    // Include n itself if it is a Noora number.
+    if (isNoora(mask)) {
+        ans++;
+    }
+
+    return ans;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    precompute();
+
+    int T;
+    cin >> T;
+
+    while (T--) {
+        ll n;
+        cin >> n;
+        cout << countNoora(n) << '\n';
+    }
+
+    return 0;
+}
