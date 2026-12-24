@@ -1,0 +1,1 @@
+{"name":"Local: E","url":"c:\\Users\\manav\\DSA-Solution\\codechef\\START270C\\E.cpp","tests":[{"id":1798038159624,"input":"5\n3 3\n3 4\n2 1\n4 1\n5 6","output":"2 3 1\n-1\n2 1\n2 1 3 4\n3 2 4 1 5"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\manav\\DSA-Solution\\codechef\\START270C\\E.cpp","group":"local","local":true}
